@@ -1,0 +1,17 @@
+{{define "content"}}
+<div class="page-head"><h1>Overview</h1><div class="actions">{{if can $ "operator"}}<a class="button" href="/enter">Enter values</a>{{end}}</div></div>
+<div class="stats">
+<a class="stat{{if .D.Outside}} bad{{end}}" href="/parameters?status=outside"><strong>{{.D.Outside}}</strong><span>Latest value outside the specification</span></a>
+<a class="stat{{if .D.Alarms}} bad{{end}}" href="/signals"><strong>{{.D.Alarms}}</strong><span>Open alarms</span></a>
+<a class="stat{{if .D.Drift}} warn{{end}}" href="/parameters?status=drift"><strong>{{.D.Drift}}</strong><span>Drifting towards a limit</span></a>
+<a class="stat{{if .D.Late}} warn{{end}}" href="/parameters?status=silent"><strong>{{.D.Late}}</strong><span>Readings that are late</span></a>
+<a class="stat" href="/parameters?status=new"><strong>{{.D.Fresh}}</strong><span>Without control limits</span></a>
+<a class="stat" href="/parameters"><strong>{{.D.Total}}</strong><span>Parameters watched</span></a></div>
+<h2>Look at these first</h2>
+<div class="table-wrap"><table><thead><tr><th>Parameter</th><th>Status</th><th>Latest</th><th>Course</th><th>Trend</th></tr></thead><tbody>
+{{range .D.Views}}{{$l := .Last}}<tr><td><a href="/parameters/{{.Parameter.ID}}">{{.Parameter.Name}}</a><br><span class="hint">{{.Parameter.Process}}, {{.Parameter.Code}}</span></td><td>{{template "status" .}}</td><td class="mid">{{if $l.N}}<strong>{{.Parameter.Num $l.Value}}</strong> {{.Parameter.Unit}}<br><span class="hint">{{$l.Lot}}, allowed: {{.Parameter.Range}}</span>{{end}}</td><td>{{.Spark}}</td><td class="wide">{{if .Drifting}}{{.ForecastText}}{{else if not .LateSince.IsZero}}Expected before {{datetime .LateSince}}{{end}}</td></tr>
+{{else}}<tr><td colspan="5" class="empty">{{if .D.Total}}All parameters are stable.{{else}}No parameters yet. Process engineering adds them under Parameters.{{end}}</td></tr>{{end}}</tbody></table></div>
+<div class="page-head"><h2>Open signals</h2><a href="/signals">All signals</a></div>
+<div class="table-wrap"><table><thead><tr><th>Signal</th><th>Parameter</th><th>What</th><th>First batch</th><th>State</th></tr></thead><tbody>
+{{range .D.Signals}}<tr><td><a href="/signals/{{.Signal.ID}}">{{.Signal.Number}}</a></td><td>{{.Parameter.Name}}</td><td class="wide">{{template "sigrule" .Signal}}<br>{{.Signal.Detail}}</td><td class="keep">{{.Signal.Lot}}<br><span class="hint">{{date .Signal.At}}</span></td><td>{{template "sigstate" .Signal}}</td></tr>{{else}}<tr><td colspan="5" class="empty">Nothing waits.</td></tr>{{end}}</tbody></table></div>
+{{end}}

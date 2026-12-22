@@ -1,0 +1,7 @@
+{{define "content"}}
+<h1>Settings</h1>
+<form method="post" class="card">{{csrf $}}{{formerror .D}}
+<div class="form-grid">{{input .D "company" "Company or site, for reports" "text" "maxlength=100"}}{{input .D "window" "Trend line through the latest points" "number" "required" "min=8" "max=200"}}{{input .D "horizon" "Warn when a limit is at most this many points away" "number" "required" "min=1" "max=100"}}{{input .D "minimum" "Points needed for control limits" "number" "required" "min=10" "max=200"}}{{input .D "goal" "Goal for Cpk" "number" "required" "step=any" "min=0.1" "max=10"}}</div>
+<p class="hint">A long trend line finds slow drift and reacts late. A short one reacts fast and is more often wrong. 20 is a usual start.</p>
+<button type="submit">Save</button></form>
+{{end}}

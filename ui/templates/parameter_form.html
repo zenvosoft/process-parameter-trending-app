@@ -1,0 +1,10 @@
+{{define "content"}}
+<h1>{{if .D.ID}}Edit parameter{{else}}Add parameter{{end}}</h1>
+<form method="post" class="card">{{csrf $}}{{formerror .D.F}}
+<div class="form-grid">{{input .D.F "code" "Code, as in imports and the API" "text" "required" "maxlength=30"}}{{input .D.F "name" "Name" "text" "required" "maxlength=100"}}{{input .D.F "process" "Process or machine" "text" "required" "maxlength=60" "list=processes"}}{{input .D.F "unit" "Unit" "text" "maxlength=20"}}{{input .D.F "low" "Lower specification limit" "number" "step=any"}}{{input .D.F "high" "Upper specification limit" "number" "step=any"}}{{choose .D.F "mode" "Points on the chart" .D.Modes "required"}}{{input .D.F "every" "A reading is expected every, hours" "number" "min=0" "max=8760"}}</div>
+<datalist id="processes">{{range .D.Processes}}<option value="{{.}}">{{end}}</datalist>
+<fieldset class="group"><legend>Warn when</legend>{{checkbox .D.F "drift" "the trend line will reach a specification limit soon"}}{{checkbox .D.F "trend" "six points in a row rise, or fall"}}{{checkbox .D.F "run" "nine points in a row are on one side of the mean"}}{{checkbox .D.F "two" "two of three points are beyond 2 sigma on one side"}}{{checkbox .D.F "four" "four of five points are beyond 1 sigma on one side"}}<p class="hint">A value outside the specification or outside the control limits is always an alarm. Each additional rule finds changes earlier, but gives more false alarms.</p></fieldset>
+{{textarea .D.F "advice" "What to check first when it drifts" "maxlength=1000" "rows=2"}}
+{{if .D.ID}}{{checkbox .D.F "active" "In use"}}{{end}}
+<div class="actions"><button type="submit">Save</button><a class="button ghost" href="/parameters{{if .D.ID}}/{{.D.ID}}{{end}}">Cancel</a></div></form>
+{{end}}

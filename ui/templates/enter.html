@@ -1,0 +1,9 @@
+{{define "content"}}
+<h1>Enter values</h1>
+{{if .D.Parameters}}{{if gt (len .D.Processes) 1}}<p class="tabs">{{range .D.Processes}}<a class="button{{if ne . $.D.Process}} ghost{{end}}" href="/enter?process={{.}}">{{.}}</a>{{end}}</p>{{end}}
+<form method="post" action="/enter" class="card">{{csrf $}}{{formerror .D.F}}<input type="hidden" name="process" value="{{.D.Process}}">
+<div class="form-grid">{{input .D.F "lot" "Batch" "text" "required" "maxlength=60" "autofocus"}}{{input .D.F "at" "Measured at" "datetime-local" "required"}}</div>
+<h2>{{.D.Process}}</h2><div class="form-grid">{{range .D.Parameters}}<div class="value">{{input $.D.F (print "v" .ID) (print .Name " " .Unit) "number" "step=any"}}<p class="hint">Allowed: {{.Range}}</p></div>{{end}}</div>
+<p class="hint">Leave a field empty when it was not measured.</p><button type="submit">Save</button></form>
+{{else}}<p class="card empty">No parameters yet. Process engineering adds them first.</p>{{end}}
+{{end}}

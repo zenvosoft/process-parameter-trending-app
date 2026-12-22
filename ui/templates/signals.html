@@ -1,0 +1,8 @@
+{{define "content"}}
+<div class="page-head"><h1>Signals</h1><div class="actions"><a class="button ghost" href="/signals.csv">Export CSV</a></div></div>
+<form method="get" class="filters"><select name="state" aria-label="State"><option value="">To do</option><option value="closed"{{if eq .D.State "closed"}} selected{{end}}>Closed</option><option value="all"{{if eq .D.State "all"}} selected{{end}}>All</option></select><select name="parameter" aria-label="Parameter"><option value="">All parameters</option>{{range .D.Parameters}}<option value="{{.Value}}"{{if eq .Value $.D.Parameter}} selected{{end}}>{{.Label}}</option>{{end}}</select><button type="submit">Show</button></form>
+<div class="table-wrap"><table><thead><tr><th>Signal</th><th>Parameter</th><th>What</th><th>First batch</th><th class="num">Points</th><th>State</th></tr></thead><tbody>
+{{range .D.Rows}}{{$g := .Signal}}<tr><td><a href="/signals/{{$g.ID}}">{{$g.Number}}</a></td><td>{{.Parameter.Name}}<br><span class="hint">{{.Parameter.Process}}</span></td><td class="wide">{{template "sigrule" $g}}<br>{{$g.Detail}}</td><td class="keep"><a href="/lots/view?lot={{$g.Lot}}">{{$g.Lot}}</a><br><span class="hint">{{datetime $g.At}}</span></td><td class="num">{{len $g.Keys}}</td><td>{{template "sigstate" $g}}{{if $g.Result}}<br>{{$g.Result}}{{end}}</td></tr>
+{{else}}<tr><td colspan="6" class="empty">No signals.</td></tr>{{end}}</tbody></table></div>
+{{pager .D.Pager}}
+{{end}}

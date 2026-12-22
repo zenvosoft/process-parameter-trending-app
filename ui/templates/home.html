@@ -1,0 +1,8 @@
+{{define "content"}}
+<section class="hero">
+<h1>See the drift before a batch fails</h1>
+<p>Every batch passes, until one does not. This program watches the values in between: it draws control charts, finds slow changes and tells after how many batches the limit will be reached.</p>
+<p class="actions"><a class="button" href="/login">Sign in</a></p>
+<svg class="chart" viewBox="0 0 600 170" role="img" aria-label="A line drifts towards a limit"><line class="spec" x1="0" x2="600" y1="20" y2="20"/><line class="control" x1="0" x2="600" y1="60" y2="60"/><line class="center" x1="0" x2="600" y1="110" y2="110"/><line class="control" x1="0" x2="600" y1="160" y2="160"/><polyline class="line" points="10,112 40,120 70,104 100,116 130,101 160,114 190,106 220,98 250,103 280,90 310,95 340,82 370,86 400,74"/><polyline class="trend" points="190,112 400,75 580,20"/><circle class="dot" cx="400" cy="74" r="5"/></svg>
+</section>
+{{end}}

@@ -1,0 +1,10 @@
+{{define "content"}}
+<h1>Import readings</h1>
+<form method="post" enctype="multipart/form-data" class="card">{{csrf $}}{{formerror .D}}
+<div class="field"><label for="file">CSV file</label><input id="file" type="file" name="file" accept=".csv,.txt,.tsv"></div>
+{{textarea .D "text" "Or paste the table" "rows=8" "placeholder=parameter;lot;time;value"}}
+{{checkbox .D "quiet" "Old data: raise no signals"}}
+<button type="submit">Import</button></form>
+<section class="card"><h2>Format</h2><p>The first line names the columns <code>parameter</code>, <code>lot</code>, <code>time</code> and <code>value</code>. Other columns are ignored. Columns are separated by a tab, semicolon or comma. A decimal comma works with a tab or semicolon.</p><pre>parameter;lot;time;value
+TEMP;B-1001;2026-12-01 08:30;71.4</pre><p>The time has the year first. Without a time zone, it is the time of this server. Either all lines are imported or none. Lines that are here already are skipped.</p></section>
+{{end}}
